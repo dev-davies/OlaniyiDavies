@@ -2,6 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useBlog } from '@/composables/useBlog'
+import { formatPostDate } from '@/utils/date'
 import { usePageMeta, SITE_URL } from '@/composables/usePageMeta'
 import { personal } from '@/constants/personal'
 import { ArrowLeft, Linkedin } from 'lucide-vue-next'
@@ -58,7 +59,7 @@ usePageMeta(() =>
           <header class="mb-5">
             <h1 class="fw-bold mb-3 display-5">{{ post.frontmatter.title }}</h1>
             <div class="d-flex align-items-center text-muted gap-3">
-              <span>{{ post.frontmatter.date }}</span>
+              <time :datetime="post.frontmatter.date">{{ formatPostDate(post.frontmatter.date) }}</time>
               <span>•</span>
               <span>{{ post.frontmatter.readTime }}</span>
             </div>

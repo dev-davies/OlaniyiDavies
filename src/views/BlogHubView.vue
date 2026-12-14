@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useBlog } from '@/composables/useBlog'
+import { formatPostDate } from '@/utils/date'
 import { ArrowRight } from 'lucide-vue-next'
 import { usePageMeta } from '@/composables/usePageMeta'
 
@@ -26,7 +27,7 @@ usePageMeta({
               <img v-if="post.frontmatter.image" :src="post.frontmatter.image" class="card-img-top" :alt="post.frontmatter.title" style="height: 200px; object-fit: cover;" />
               <div class="card-body p-4 d-flex flex-column">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="text-body-secondary small">{{ post.frontmatter.date }}</span>
+                  <time class="text-body-secondary small" :datetime="post.frontmatter.date">{{ formatPostDate(post.frontmatter.date) }}</time>
                   <span class="badge bg-body-secondary text-body-emphasis border">{{ post.frontmatter.readTime }}</span>
                 </div>
                 <h2 class="h4 card-title fw-bold text-body-emphasis mb-3">{{ post.frontmatter.title }}</h2>

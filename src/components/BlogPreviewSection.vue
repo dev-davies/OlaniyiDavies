@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useBlog } from '@/composables/useBlog'
+import { formatPostDate } from '@/utils/date'
 import { ArrowRight } from 'lucide-vue-next'
 
 const { posts } = useBlog()
@@ -24,7 +25,7 @@ const recentPosts = computed(() => posts.value.slice(0, 3))
             <div class="card h-100 border-0 shadow-sm blog-card transition-hover overflow-hidden">
               <img v-if="post.frontmatter.image" :src="post.frontmatter.image" class="card-img-top" :alt="post.frontmatter.title" style="height: 180px; object-fit: cover;" />
               <div class="card-body p-4 d-flex flex-column">
-                <span class="text-body-secondary small mb-2">{{ post.frontmatter.date }}</span>
+                <time class="text-body-secondary small mb-2" :datetime="post.frontmatter.date">{{ formatPostDate(post.frontmatter.date) }}</time>
                 <h3 class="h5 card-title fw-bold text-body-emphasis">{{ post.frontmatter.title }}</h3>
                 <p class="card-text text-body-secondary mb-4 flex-grow-1">
                   {{ post.frontmatter.description }}
