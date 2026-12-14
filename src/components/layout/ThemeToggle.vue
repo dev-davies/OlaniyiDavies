@@ -17,8 +17,8 @@ const toggleDark = useToggle(isDark)
     class="btn btn-link nav-link p-2 d-flex align-items-center justify-content-center"
     aria-label="Toggle Theme"
   >
-    <Moon v-if="!isDark" class="w-5 h-5 text-dark" />
-    <Sun v-else class="w-5 h-5 text-warning" />
+    <Moon v-if="!isDark" :size="20" class="text-dark" aria-hidden="true" />
+    <Sun v-else :size="20" class="text-warning" aria-hidden="true" />
   </button>
 </template>
 

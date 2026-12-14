@@ -15,7 +15,7 @@ usePageMeta({
     <!-- Back Button -->
     <div class="mb-4" v-motion-fade-visible-once>
       <RouterLink to="/" class="btn btn-link text-secondary text-decoration-none d-inline-flex align-items-center gap-2 p-0 back-link">
-        <ArrowLeft class="w-5 h-5" />
+        <ArrowLeft :size="20" aria-hidden="true" />
         <span class="fw-medium">Back to Home</span>
       </RouterLink>
     </div>
@@ -53,7 +53,7 @@ usePageMeta({
             <!-- Overlay (Visible on Hover) -->
             <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-50 opacity-0 transition-opacity">
               <a v-if="project.link" :href="project.link" target="_blank" rel="noopener noreferrer" class="btn btn-light rounded-pill px-4 me-2 scale-up" :aria-label="`Visit ${project.title} (opens in new tab)`">
-                Visit Site <ExternalLink class="w-4 h-4 ms-1 d-inline" aria-hidden="true" />
+                Visit Site <ExternalLink class="ms-1 d-inline" :size="16" aria-hidden="true" />
               </a>
               <span v-else class="badge bg-warning text-dark py-2 px-3 rounded-pill scale-up">
                 {{ project.status }}
@@ -65,7 +65,7 @@ usePageMeta({
           <div class="card-body px-1">
             <div class="d-flex align-items-center justify-content-between mb-2">
               <div class="d-flex align-items-center gap-2">
-                <component :is="project.icon" class="text-secondary w-5 h-5" />
+                <component :is="project.icon" :size="20" class="text-secondary" aria-hidden="true" />
                 <h3 class="h5 fw-bold mb-0">{{ project.title }}</h3>
               </div>
               <span v-if="project.status" class="badge bg-body-tertiary border text-warning small">{{ project.status }}</span>

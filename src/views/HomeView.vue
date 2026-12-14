@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Camera, Github, Linkedin, Mail, MessageCircle, Download } from 'lucide-vue-next';
+import { FolderGit2, Github, Linkedin, Mail, MessageCircle, Download } from 'lucide-vue-next';
 import portraitUrl from '@/assets/images/portrait.jpg';
 
 // Import constants
@@ -83,10 +83,10 @@ const highlightedProject = computed(() => {
         </p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
           <RouterLink to="/projects" class="btn btn-primary btn-lg rounded-pill px-4">
-             <Camera class="me-2 w-5 h-5" /> View Work
+             <FolderGit2 class="me-2" :size="20" aria-hidden="true" /> View Work
           </RouterLink>
           <a href="/documents/Davies_Folorunso_CV.pdf" download="Davies_Folorunso_CV.pdf" class="btn btn-outline-dark btn-lg rounded-pill px-4 cv-download-btn">
-             <Download class="me-2 w-5 h-5" /> Download CV
+             <Download class="me-2" :size="20" aria-hidden="true" /> Download CV
           </a>
           <a :href="`mailto:${personal.email}`" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
              Contact Me
@@ -157,10 +157,10 @@ const highlightedProject = computed(() => {
       </div>
     </div>
 
-    <!-- What I have been upto Section -->
+    <!-- What I have been up to Section -->
     <div class="row justify-content-center py-5">
        <div class="col-lg-10">
-          <h2 class="h3 fw-bold mb-4 text-center">What I have been upto</h2>
+          <h2 class="h3 fw-bold mb-4 text-center">What I have been up to</h2>
           <div 
             v-if="highlightedProject"
             class="card about-card border-0 shadow-sm p-4 p-md-5 overflow-hidden mb-4" 
@@ -169,7 +169,7 @@ const highlightedProject = computed(() => {
             <div class="row align-items-center g-5">
                <div class="col-md-6 order-2 order-md-1">
                   <div class="d-flex align-items-center gap-2 mb-3">
-                     <component :is="highlightedProject.icon" class="w-6 h-6 text-primary" />
+                     <component :is="highlightedProject.icon" :size="24" class="text-primary" aria-hidden="true" />
                      <h3 class="h4 fw-bold mb-0">{{ highlightedProject.title }}</h3>
                   </div>
                   <p class="text-secondary mb-4">
@@ -253,22 +253,22 @@ const highlightedProject = computed(() => {
         <div class="d-flex justify-content-center gap-4 mb-4">
            
            <a :href="personal.social.github" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-secondary social-link" aria-label="GitHub (opens in new tab)">
-             <Github class="w-8 h-8" />
+             <Github :size="32" aria-hidden="true" />
              <span class="d-block small mt-2">GitHub</span>
            </a>
 
            <a :href="personal.social.linkedin" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-secondary social-link" aria-label="LinkedIn (opens in new tab)">
-             <Linkedin class="w-8 h-8" />
+             <Linkedin :size="32" aria-hidden="true" />
              <span class="d-block small mt-2">LinkedIn</span>
            </a>
 
            <a :href="`mailto:${personal.email}`" class="text-decoration-none text-secondary social-link">
-             <Mail class="w-8 h-8" />
+             <Mail :size="32" aria-hidden="true" />
              <span class="d-block small mt-2">Email</span>
            </a>
 
            <a :href="personal.social.whatsapp" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-secondary social-link" aria-label="WhatsApp (opens in new tab)">
-             <MessageCircle class="w-8 h-8" />
+             <MessageCircle :size="32" aria-hidden="true" />
              <span class="d-block small mt-2">WhatsApp</span>
            </a>
 
@@ -427,8 +427,6 @@ const highlightedProject = computed(() => {
   color: var(--text-color) !important;
 }
 
-.w-8 { width: 32px; }
-.h-8 { height: 32px; }
 
 .about-card {
   background-color: var(--card-bg);

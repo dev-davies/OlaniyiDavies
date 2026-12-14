@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { useMouse, useWindowSize, useDark, usePreferredReducedMotion } from '@vueuse/core'
+import type { Particle } from '@/types/particle'
 
 const canvas = ref<HTMLCanvasElement | null>(null)
-// Initialize with negative values to ensure 'inactive' state at start
 // Initialize with negative values to ensure 'inactive' state at start
 const mouseX = ref(-1000) 
 const mouseY = ref(-1000)
@@ -33,19 +33,6 @@ watch(width, () => {
   isMobile.value = width.value < 768
 })
 const isDark = useDark({ selector: 'body', attribute: 'data-bs-theme' })
-
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  size: number;
-  opacity: number;      // Current opacity
-  twinkleSpeed: number; // Speed of twinkling
-  targetX?: number;     // Target position for formation
-  targetY?: number;
-  isFormationParticle?: boolean; // Whether this particle is part of the shape
-}
 
 const particles: Particle[] = []
 let animationFrameId: number
@@ -254,7 +241,7 @@ const checkMouseIdle = () => {
 const initParticles = () => {
   particles.length = 0
   
-  // Dynamic Count Logic: 400 for Mobile, 1200 for Desktop
+  // Dynamic count: 250 on mobile, 600 on desktop
   const count = isMobile.value ? 250 : 600
   
   for (let i = 0; i < count; i++) {

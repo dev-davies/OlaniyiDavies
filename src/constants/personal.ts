@@ -4,7 +4,7 @@ export const personal = {
   titles: [
     "I'm Davies Folorunso", 
     "I'm a Fullstack Developer", 
-    "I'm a Wordpress Developer"
+    "I'm a WordPress Developer"
   ],
   tagline: "I design and build clean, responsive web experiences where clarity comes first and complexity stays politely behind the curtain. Every pixel has a job, every interaction a purpose. This is a space for thoughtful front-end craftsmanship.",
   

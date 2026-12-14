@@ -31,7 +31,6 @@ $dark: #121212; // Soft Black
   --text-color: #1A1A1A;    // Soft Black
   --text-secondary: #555555; // Dark Grey
   --text-muted: #777777;    // Medium Grey
-  --dots-color: #E0E0D8;    // Subtle warm grey for dots
   --card-bg: #FFFFFF;
   --border-color: #E5E5E0;
 }
@@ -42,7 +41,6 @@ $dark: #121212; // Soft Black
   --text-color: #FFFFFF;    // Pure white for maximum contrast
   --text-secondary: #B0B0B0; // Light grey for secondary text (Much higher than before)
   --text-muted: #888888;    // Medium-light grey
-  --dots-color: #262626;    // Dark grey dots
   --card-bg: #141414;       // Slightly lighter card bg for depth
   --border-color: #2A2A2A;
 }
@@ -52,22 +50,10 @@ body {
   color: var(--text-color);
   transition: background-color 0.4s ease, color 0.4s ease;
   overflow-x: hidden;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif; // Ensure clean typography
+  // The operating system's own UI font (Segoe UI, San Francisco, Roboto...):
+  // nothing to download, and it is what the site has always rendered with.
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
-
-/* Custom Dot Grid Background */
-.bg-dots {
-  background-image: radial-gradient(var(--dots-color) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Utilities */
-.min-h-screen {
-  min-height: 100vh;
-}
-
-.text-cream { color: #F5F5F0 !important; }
-.bg-cream { background-color: #F8F8F4 !important; }
 
 /* Override Bootstrap text colors with variables */
 .text-secondary { color: var(--text-secondary) !important; }
