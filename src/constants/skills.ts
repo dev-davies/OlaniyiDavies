@@ -22,6 +22,8 @@ import pwaIcon from '@/assets/icons/pwa.svg';
 import dockerIcon from '@/assets/icons/docker.svg';
 import wordpressIcon from '@/assets/icons/wordpress.svg';
 import elementorIcon from '@/assets/icons/elementor.svg';
+import restApiIcon from '@/assets/icons/rest-api.svg';
+import webhooksIcon from '@/assets/icons/webhooks.svg';
 
 export const skills: Skill[] = [
   { 
@@ -56,6 +58,14 @@ export const skills: Skill[] = [
       { src: sqliteIcon, name: 'SQLite' }
     ], 
     desc: 'PostgreSQL, SQLite' 
+  },
+  { 
+    name: 'APIs & Integrations', 
+    icons: [
+      { src: restApiIcon, name: 'REST APIs' },
+      { src: webhooksIcon, name: 'Webhooks' }
+    ], 
+    desc: 'REST APIs, Webhooks' 
   },
   { 
     name: 'DevOps', 
