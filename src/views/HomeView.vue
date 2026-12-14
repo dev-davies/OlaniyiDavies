@@ -8,6 +8,7 @@ import { personal } from '@/constants/personal';
 import { projects } from '@/constants/projects';
 import { automations } from '@/constants/automations';
 import { computed, onMounted, ref } from 'vue';
+import { useResizeObserver } from '@vueuse/core';
 
 // Import composables
 import { useTextMorph } from '@/composables/useTextMorph';
@@ -19,6 +20,59 @@ usePageMeta({});
 
 // Use text morphing composable
 const { wordGroups, isFadingOut } = useTextMorph(personal.titles);
+
+// Reserve room for the tallest title at the current width, so a title that
+// wraps onto an extra line never pushes the text and buttons below it down
+// (and back up) as the titles cycle. Measured with a hidden copy of the
+// heading; re-measured whenever the box's width changes (resize, rotation).
+const heroTitleBox = ref<HTMLElement | null>(null);
+const heroTitleMinHeight = ref(80);
+let measuredWidth = 0;
+
+const measureHeroTitles = () => {
+  const box = heroTitleBox.value;
+  const heading = box?.querySelector('h1');
+  const sampleChar = box?.querySelector('.morph-char');
+  if (!box || !heading || !sampleChar) return;
+
+  const width = box.clientWidth;
+  if (width === measuredWidth) return;
+  measuredWidth = width;
+
+  // Scoped styles need the component's data-v-* attribute on the copies too
+  const scopeAttr = [...sampleChar.attributes].find(a => a.name.startsWith('data-v-'))?.name;
+  const probe = heading.cloneNode(true) as HTMLElement;
+  Object.assign(probe.style, { position: 'absolute', visibility: 'hidden', pointerEvents: 'none', width: `${width}px` });
+  const words = probe.querySelector('.morph-container');
+  if (!words) return;
+  box.appendChild(probe);
+
+  let tallest = 0;
+  for (const title of personal.titles) {
+    words.replaceChildren(...title.split(' ').map(word => {
+      const group = document.createElement('span');
+      group.className = 'd-inline-block text-nowrap';
+      if (scopeAttr) group.setAttribute(scopeAttr, '');
+      for (const ch of word) {
+        const char = document.createElement('span');
+        char.className = 'morph-char';
+        if (scopeAttr) char.setAttribute(scopeAttr, '');
+        char.textContent = ch;
+        group.appendChild(char);
+      }
+      return group;
+    }));
+    tallest = Math.max(tallest, probe.getBoundingClientRect().height);
+  }
+  probe.remove();
+  heroTitleMinHeight.value = Math.max(80, Math.ceil(tallest));
+};
+
+useResizeObserver(heroTitleBox, measureHeroTitles);
+onMounted(() => {
+  // Fonts can change the measurements once they finish loading
+  document.fonts?.ready.then(() => { measuredWidth = 0; measureHeroTitles(); });
+});
 
 // "Now" starts as the build time, so the pre-rendered HTML and the browser's
 // first render match (no hydration mismatch); it switches to the real time
@@ -57,7 +111,11 @@ const highlightedProject = computed(() => {
           <img :src="portraitUrl" alt="Davies Folorunso" class="w-100 h-100 object-fit-cover" />
         </div>
 
-        <div class="mb-4 d-flex align-items-center justify-content-center" style="min-height: 80px;">
+        <div
+          ref="heroTitleBox"
+          class="mb-4 d-flex align-items-center justify-content-center position-relative"
+          :style="{ minHeight: `${heroTitleMinHeight}px` }"
+        >
            <h1 class="display-1 fw-bold mb-0 tracking-tighter">
              <!-- Read by screen readers and search engines as one stable heading -->
              <span class="visually-hidden">{{ personal.name }}, Full Stack Developer</span>
@@ -302,11 +360,12 @@ const highlightedProject = computed(() => {
 </template>
 
 <style scoped>
-/* Full screen minus the bottom dock, so the centred hero (and its buttons)
-   sits above the dock instead of behind it */
+/* The space between the page's top padding (3rem) and the bottom dock
+   (about 7rem with its margin), so the centred hero (and its buttons) sits
+   above the dock instead of behind it */
 .hero-section {
-  min-height: calc(100vh - 7rem);
-  min-height: calc(100svh - 7rem);
+  min-height: calc(100vh - 10rem);
+  min-height: calc(100svh - 10rem);
 }
 
 .tracking-tighter {
@@ -378,8 +437,10 @@ const highlightedProject = computed(() => {
 }
 
 .avatar-container {
-  width: 200px;
-  height: 280px;
+  /* Full size (200 x 280) on tall screens; shrinks on short laptop screens so
+     the hero's buttons stay above the dock */
+  height: clamp(180px, 26vh, 280px);
+  aspect-ratio: 5 / 7;
   background-color: var(--card-bg);
   transition: transform 0.3s ease;
 }
