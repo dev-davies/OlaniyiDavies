@@ -6,25 +6,37 @@ import portraitUrl from '@/assets/images/portrait.jpg';
 import { skills } from '@/constants/skills';
 import { personal } from '@/constants/personal';
 import { projects } from '@/constants/projects';
-import { computed } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 // Import composables
 import { useTextMorph } from '@/composables/useTextMorph';
 import BlogPreviewSection from '@/components/BlogPreviewSection.vue';
+import { usePageMeta } from '@/composables/usePageMeta';
+
+usePageMeta({});
 
 // Use text morphing composable
 const { wordGroups, isFadingOut } = useTextMorph(personal.titles);
 
+// "Now" starts as the build time, so the pre-rendered HTML and the browser's
+// first render match (no hydration mismatch); it switches to the real time
+// once the page is running.
+const now = ref(__BUILD_TIME__);
+onMounted(() => {
+  now.value = Date.now();
+});
+
+const currentYear = computed(() => new Date(now.value).getFullYear());
+
 // Logic to rotate highlighted project every 3 days
 const highlightedProject = computed(() => {
   if (!projects.length) return null;
-  
+
   const ROTATION_DAYS = 3;
   const startOfEpoch = new Date('2024-01-01').getTime(); // Fixed reference point
-  const now = Date.now();
-  
+
   const msInDay = 1000 * 60 * 60 * 24;
-  const daysSinceEpoch = Math.floor((now - startOfEpoch) / msInDay);
+  const daysSinceEpoch = Math.floor((now.value - startOfEpoch) / msInDay);
   
   // Use modulo to cycle through projects
   const rotationIndex = Math.floor(daysSinceEpoch / ROTATION_DAYS) % projects.length;
@@ -263,7 +275,7 @@ const highlightedProject = computed(() => {
         </div>
         
         <p class="text-muted small">
-          &copy; {{ new Date().getFullYear() }} Davies Folorunso. Built with Vue & Bootstrap.
+          &copy; {{ currentYear }} Davies Folorunso. Built with Vue & Bootstrap.
         </p>
 
       </div>

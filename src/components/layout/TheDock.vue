@@ -2,14 +2,15 @@
 import { Home, FolderGit2, Github, Linkedin, Mail } from 'lucide-vue-next';
 import ThemeToggle from './ThemeToggle.vue';
 import { RouterLink } from 'vue-router';
+import { personal } from '@/constants/personal';
 
 // Defines the items in the dock
 const dockItems = [
   { name: 'Home', icon: Home, route: '/' },
   { name: 'Projects', icon: FolderGit2, route: '/projects' },
-  { name: 'GitHub', icon: Github, href: 'https://github.com/dev-davies/' },
-  { name: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/in/davies-folorunso-sentinel/' },
-  { name: 'Contact', icon: Mail, href: 'mailto:dvsfolorunso@gmail.com' },
+  { name: 'GitHub', icon: Github, href: personal.social.github },
+  { name: 'LinkedIn', icon: Linkedin, href: personal.social.linkedin },
+  { name: 'Contact', icon: Mail, href: `mailto:${personal.email}` },
 ]
 </script>
 

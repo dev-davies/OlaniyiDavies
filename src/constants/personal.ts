@@ -1,6 +1,6 @@
 export const personal = {
   name: 'Davies Folorunso',
-  email: 'dvsfolorunso@gmail.com',
+  email: 'dvsolaniyi@gmail.com',
   titles: [
     "I'm Davies Folorunso", 
     "I'm a Fullstack Developer", 

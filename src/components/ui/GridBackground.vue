@@ -13,7 +13,7 @@ const shapeFormationPoints = ref<{ x: number; y: number }[]>([])
 const pulseCount = ref(0)
 const pulsePhase = ref(0)
 
-// Standard mouse tracking (fallback for desktop)
+// Mouse and touch tracking (useMouse follows touches by default)
 const { x: desktopX, y: desktopY } = useMouse({ type: 'client' })
 
 watch([desktopX, desktopY], () => {
@@ -270,19 +270,6 @@ const initParticles = () => {
   }
 }
 
-// Handle Touch Events for Mobile Interaction
-const handleTouchMove = (e: TouchEvent) => {
-  if (e.touches && e.touches.length > 0) {
-    const touch = e.touches[0]
-    if (touch) {
-      mouseX.value = touch.clientX
-      mouseY.value = touch.clientY
-      lastMouseMoveTime.value = Date.now()
-      isMouseIdle.value = false
-    }
-  }
-}
-
 // Consolidated watcher: theme changes + resize
 watch([isDark, width, height], () => {
   if (canvas.value) {
@@ -438,7 +425,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <canvas ref="canvas" class="grid-canvas" @touchmove.passive="handleTouchMove"></canvas>
+  <canvas ref="canvas" class="grid-canvas"></canvas>
 </template>
 
 <style scoped>
