@@ -268,7 +268,9 @@ watch([isDark, width, height], () => {
 })
 
 // Animation Loop
+let running = false
 const animate = (timestamp: number = 0) => {
+  if (!running) return
   animationFrameId = requestAnimationFrame(animate)
 
   // Frame throttle — cap at 30fps for smooth but efficient rendering
@@ -277,7 +279,7 @@ const animate = (timestamp: number = 0) => {
   lastFrameTime = timestamp - (elapsed % FRAME_INTERVAL)
 
   const ctx = canvas.value?.getContext('2d')
-  if (!ctx || !canvas.value || preferredReducedMotion.value === 'reduce') return
+  if (!ctx || !canvas.value) return
 
   // Check for mouse idle
   checkMouseIdle()
@@ -396,6 +398,20 @@ const animate = (timestamp: number = 0) => {
 
 }
 
+const startAnimation = () => {
+  if (running || !canvas.value) return
+  running = true
+  lastFrameTime = 0
+  animationFrameId = requestAnimationFrame(animate)
+}
+
+// Fully stops the loop (no frames scheduled) and leaves a plain background
+const stopAnimation = () => {
+  running = false
+  cancelAnimationFrame(animationFrameId)
+  canvas.value?.getContext('2d')?.clearRect(0, 0, width.value, height.value)
+}
+
 // Start
 onMounted(() => {
   glowCanvas = createGlowSprite()
@@ -403,12 +419,19 @@ onMounted(() => {
     canvas.value.width = width.value
     canvas.value.height = height.value
     initParticles()
-    animate()
+    // Visitors who ask their device to reduce motion get no star field
+    if (preferredReducedMotion.value !== 'reduce') startAnimation()
   }
 })
 
+// Follow the setting if it changes while the page is open
+watch(preferredReducedMotion, (value) => {
+  if (value === 'reduce') stopAnimation()
+  else startAnimation()
+})
+
 onUnmounted(() => {
-  cancelAnimationFrame(animationFrameId)
+  stopAnimation()
 })
 </script>
 

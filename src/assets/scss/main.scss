@@ -92,4 +92,12 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* Scroll-in animations from @vueuse/motion (v-motion). The library writes
+     opacity/transform as inline styles and ignores this setting, so override
+     them: content shows in place, with no slide or fade. */
+  .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

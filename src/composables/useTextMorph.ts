@@ -1,4 +1,5 @@
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, watch, onUnmounted } from 'vue';
+import { usePreferredReducedMotion } from '@vueuse/core';
 
 export function useTextMorph(titles: string[], readTime = 3500, transitionTime = 1000) {
   const wordGroups = ref<{ chars: string[]; startIndex: number }[]>([]);
@@ -51,9 +52,29 @@ export function useTextMorph(titles: string[], readTime = 3500, transitionTime =
     loop();
   };
 
-  onMounted(() => {
-    startLoop();
-  });
+  const stopLoop = () => {
+    clearTimeout(readTimeoutId);
+    clearTimeout(swapTimeoutId);
+    // Settle on the first title, fully visible
+    currentIndex = 0;
+    isFadingOut.value = false;
+    updateChars(titles[0] || '');
+  };
+
+  // Visitors who ask their device to reduce motion get one fixed title.
+  // Reported as 'no-preference' during pre-rendering; the immediate watcher
+  // re-runs in the browser and follows the setting if it changes later.
+  const reducedMotion = usePreferredReducedMotion();
+  if (typeof window !== 'undefined') {
+    watch(
+      reducedMotion,
+      (value) => {
+        stopLoop();
+        if (value !== 'reduce') startLoop();
+      },
+      { immediate: true },
+    );
+  }
 
   onUnmounted(() => {
     clearTimeout(readTimeoutId);
