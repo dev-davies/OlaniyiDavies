@@ -7,6 +7,21 @@
     <!-- Title, description and link-preview tags are set per page by usePageMeta -->
   </head>
   <body>
+    <!--
+      Apply the saved or system theme before the page is drawn, so dark-mode
+      visitors don't see the light page flash first. Mirrors useDark's logic
+      (ThemeToggle.vue): localStorage "vueuse-color-scheme" is "dark", "light"
+      or "auto" (follow the system); the app takes over once it loads.
+    -->
+    <script>
+      (function () {
+        var mode = 'auto'
+        try { mode = localStorage.getItem('vueuse-color-scheme') || 'auto' } catch (e) {}
+        var dark = mode === 'dark' ||
+          (mode !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.body.setAttribute('data-bs-theme', dark ? 'dark' : 'light')
+      })()
+    </script>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
