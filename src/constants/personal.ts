@@ -31,13 +31,13 @@ export const personal = {
     {
       title: 'Freelance Full Stack Developer',
       company: 'Self-Employed',
-      period: 'Jan 2022 - Nov 2025',
+      period: 'Jun 2021 - Present',
       description: 'Delivered tailored digital solutions for SMEs and financial institutions. Specialized in building secure, scalable web applications using PHP (Laravel), HTML, CSS, and JavaScript.'
     },
     {
       title: 'Web Developer Intern',
       company: 'Leadnicely Inc. (Florida, Remote)',
-      period: 'Mar 2021 - Dec 2021',
+      period: 'Apr 2022 - Oct 2022',
       description: 'Collaborated with a remote international team to build dynamic WordPress websites. Mastered Elementor and custom theme integration to deliver pixel-perfect client projects.'
     }
   ]
