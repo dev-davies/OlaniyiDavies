@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- REST API: curly braces around a request/response exchange -->
+  <defs>
+    <linearGradient id="rest-api-gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#rest-api-gradient)"/>
+  <g fill="none" stroke="#FFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 28c-9 0-13 5-13 13v11c0 6-3 10-9 12 6 2 9 6 9 12v11c0 8 4 13 13 13"/>
+    <path d="M84 28c9 0 13 5 13 13v11c0 6 3 10 9 12-6 2-9 6-9 12v11c0 8-4 13-13 13"/>
+    <path d="M50 54h28l-8-8"/>
+    <path d="M78 74H50l8 8"/>
+  </g>
+</svg>
