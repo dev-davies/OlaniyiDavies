@@ -49,6 +49,16 @@ Most text lives in `src/constants/`:
 - **Scripts & automations:** `automations.ts` — work that is not a website (scripts, workflows, integrations); no screenshot needed, and `github` / `link` are optional
 - **Skills:** `skills.ts`, with icons in `src/assets/icons/`
 
+### The CV
+
+The downloadable CV (`public/documents/Davies_Folorunso_CV.pdf`) is built from `cv/cv.html`. Edit the HTML (open it in a browser to preview), then rebuild the PDF with:
+
+```bash
+npm run cv:pdf
+```
+
+This prints the page with a headless Chrome or Edge, so no extra packages are needed. Set `CHROME_PATH` if the browser is somewhere unusual. Keep its job titles and dates in step with `personal.ts`.
+
 ### Writing a blog post
 
 Add a markdown file to `content/blog/`. Its address comes from the file name: `My New Post.md` becomes `/blog/my-new-post`. Start it with front matter:

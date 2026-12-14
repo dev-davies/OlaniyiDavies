@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite-ssg build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cv:pdf": "node cv/build-pdf.mjs"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.8",
