@@ -2,6 +2,12 @@
 import { ExternalLink, ArrowLeft } from 'lucide-vue-next';
 import { projects } from '@/constants/projects';
 import { RouterLink } from 'vue-router';
+import { usePageMeta } from '@/composables/usePageMeta';
+
+usePageMeta({
+  title: 'Projects',
+  description: 'Selected projects by Davies Folorunso: products, corporate websites, e-commerce platforms and creative experiments.',
+});
 </script>
 
 <template>

@@ -1,12 +1,18 @@
 <script setup lang="ts">
 import { useBlog } from '@/composables/useBlog'
 import { ArrowRight } from 'lucide-vue-next'
+import { usePageMeta } from '@/composables/usePageMeta'
 
 const { posts } = useBlog()
+
+usePageMeta({
+  title: 'Blog',
+  description: 'Thoughts, tutorials, and insights on development by Davies Folorunso.',
+})
 </script>
 
 <template>
-  <main class="blog-hub-view py-5">
+  <main id="main-content" class="blog-hub-view py-5">
     <div class="container">
       <div class="mb-5 text-center">
         <h1 class="display-4 fw-bold">Blog</h1>
@@ -23,7 +29,7 @@ const { posts } = useBlog()
                   <span class="text-body-secondary small">{{ post.frontmatter.date }}</span>
                   <span class="badge bg-body-secondary text-body-emphasis border">{{ post.frontmatter.readTime }}</span>
                 </div>
-                <h4 class="card-title fw-bold text-body-emphasis mb-3">{{ post.frontmatter.title }}</h4>
+                <h2 class="h4 card-title fw-bold text-body-emphasis mb-3">{{ post.frontmatter.title }}</h2>
                 <p class="card-text text-body-secondary mb-4 flex-grow-1">
                   {{ post.frontmatter.description }}
                 </p>

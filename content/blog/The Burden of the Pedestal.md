@@ -4,10 +4,10 @@ description: "An exploration of human ambition, the Dark and Light Triads, and t
 date: "2026-07-08"
 readTime: "5 min read"
 tags: ["Psychology", "Greatness", "Pop Culture", "Anime"]
-image: "/images/Blog/heading.png"
+image: "/images/Blog/heading.jpg"
 ---
 
-![The Burden of the Pedestal](../../src/assets/images/Blog/heading.png)
+![The Burden of the Pedestal](../../src/assets/images/Blog/heading.webp)
 
 I consume a lot of stories. Whether I am deep in a sprawling sci-fi novel, watching the chaotic, ego-driven ambition of tech startups in shows like *Silicon Valley* and *Mythic Quest*, or following Monkey D. Luffy’s relentless pursuit of his dreams in the anime *One Piece*, I spend a lot of time observing characters chasing their destinies.
 

@@ -25,7 +25,7 @@ const recentPosts = computed(() => posts.value.slice(0, 3))
               <img v-if="post.frontmatter.image" :src="post.frontmatter.image" class="card-img-top" :alt="post.frontmatter.title" style="height: 180px; object-fit: cover;" />
               <div class="card-body p-4 d-flex flex-column">
                 <span class="text-body-secondary small mb-2">{{ post.frontmatter.date }}</span>
-                <h5 class="card-title fw-bold text-body-emphasis">{{ post.frontmatter.title }}</h5>
+                <h3 class="h5 card-title fw-bold text-body-emphasis">{{ post.frontmatter.title }}</h3>
                 <p class="card-text text-body-secondary mb-4 flex-grow-1">
                   {{ post.frontmatter.description }}
                 </p>

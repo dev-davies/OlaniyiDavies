@@ -2,13 +2,13 @@ import type { Project } from '@/types/project';
 import { Zap, CreditCard, Gamepad2, GraduationCap, TrendingUp, QrCode } from 'lucide-vue-next';
 
 // Import Project Images
-import ariyaImg from '@/assets/images/projects/Ariya_HUB.png';
-import novelSolarImg from '@/assets/images/projects/novelsolar.com_.png';
-import primePayImg from '@/assets/images/projects/www.prime-pay.africa_.png';
-import zitraImg from '@/assets/images/projects/www.zitrainvestments.com_.png';
-import academyImg from '@/assets/images/projects/Novel-academy.png';
-import solarProductExchangeImg from '@/assets/images/projects/solarproductexchange.com.png';
-import qrgodImg from '@/assets/images/projects/qrgod.png';
+import ariyaImg from '@/assets/images/projects/Ariya_HUB.webp';
+import novelSolarImg from '@/assets/images/projects/novelsolar.com_.webp';
+import primePayImg from '@/assets/images/projects/www.prime-pay.africa_.webp';
+import zitraImg from '@/assets/images/projects/www.zitrainvestments.com_.webp';
+import academyImg from '@/assets/images/projects/Novel-academy.webp';
+import solarProductExchangeImg from '@/assets/images/projects/solarproductexchange.com.webp';
+import qrgodImg from '@/assets/images/projects/qrgod.webp';
 
 export const projects: Project[] = [
   {
