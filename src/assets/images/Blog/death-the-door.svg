@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="520" viewBox="0 0 780 520" role="img" aria-labelledby="t"><title id="t">One person walks through a glowing door while another stays behind and waves goodbye</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD58A" stop-opacity="0.75"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></linearGradient></defs>
+<rect width="780" height="520" rx="16" fill="#1D2B3A"/>
+<rect y="390" width="780" height="130" fill="#2B3D50"/>
+<path d="M330 390 L470 390 L590 520 L210 520 Z" fill="url(#g)"/>
+<rect x="322" y="102" width="156" height="292" rx="4" fill="#3A4F66"/>
+<rect x="330" y="110" width="140" height="280" fill="#FFD58A"/>
+<rect x="330" y="110" width="140" height="280" fill="#FFF1CF" opacity="0.5"/>
+<path d="M470 110 L522 92 L522 408 L470 390 Z" fill="#7A4E2D"/>
+<circle cx="510" cy="252" r="5" fill="#E9C46A"/>
+<g fill="#FFFFFF"><circle cx="360" cy="150" r="3"/><circle cx="440" cy="180" r="2.5"/><circle cx="372" cy="214" r="2"/><circle cx="448" cy="300" r="3"/><circle cx="350" cy="330" r="2"/></g>
+<g fill="#4A3B33"><circle cx="404" cy="250" r="14"/><rect x="390" y="266" width="28" height="58" rx="11"/><rect x="392" y="318" width="10" height="44" rx="5"/><rect x="406" y="318" width="10" height="44" rx="5"/></g>
+<path d="M392 280 L376 300" stroke="#4A3B33" stroke-width="7" stroke-linecap="round"/>
+<g><rect x="172" y="330" width="58" height="96" rx="24" fill="#E9C46A"/>
+<rect x="178" y="416" width="20" height="70" rx="9" fill="#264653"/><rect x="204" y="416" width="20" height="70" rx="9" fill="#264653"/>
+<circle cx="201" cy="304" r="27" fill="#E9B44C"/>
+<path d="M180 318 C182 340 220 340 222 318 C214 330 188 330 180 318 Z" fill="#D9A23C"/>
+<path d="M226 346 L252 300" stroke="#E9C46A" stroke-width="14" stroke-linecap="round"/>
+<circle cx="254" cy="295" r="9" fill="#F1C9A5"/></g>
+<g fill="#E76F51" opacity="0.85"><path d="M300 240 C300 233 291 231 289 238 C287 231 278 233 278 240 C278 247 289 254 289 256 C289 254 300 247 300 240 Z"/></g>
+</svg>

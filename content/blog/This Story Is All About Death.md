@@ -39,6 +39,8 @@ It's Eleanor who reaches him. She tells him that every human knows they're going
 
 No fix. No silver lining. Just the truth, and an offer to carry it together.
 
+![Two people sharing one umbrella on a bench under a raincloud](../../src/assets/images/Blog/death-little-bit-sad.svg)
+
 ## What's To Die For?
 
 That's the hard part of thinking about death. It isn't only that you'll end. It's that the world will carry on without you. Whatever legacy you build, whatever principles you live by, the sun will still come up the next morning.
@@ -48,6 +50,8 @@ So what are we doing all this for?
 Ian Fleming, of all people, had an answer. In *Casino Royale*, Bond lies in a hospital bed after nearly dying, no longer sure what separates the good guys from the bad. His friend Mathis tells him to surround himself with human beings, because:
 
 > "They are easier to fight for than principles."
+
+![A balance scale: three people holding hands outweigh a stack of books](../../src/assets/images/Blog/death-easier-to-fight-for.svg)
 
 *The Good Place* is that idea stretched across four seasons.
 
@@ -71,6 +75,8 @@ That someone is Eleanor — the same Eleanor who told Michael that everyone is a
 
 She doesn't beg him to stay. She lets him go.
 
+![One person walks through a glowing door while another stays behind and waves goodbye](../../src/assets/images/Blog/death-the-door.svg)
+
 There's a line from *WandaVision* I keep coming back to. Wanda is drowning in grief, and Vision — another being who wasn't born human but learned to be — says to her:
 
 > "But what is grief, if not love persevering?"
@@ -82,6 +88,8 @@ And that's the real deal Eleanor meant. We're a little sad all the time, not jus
 It's the price of having someone worth missing.
 
 ## Back to the Water
+
+![Waves rolling onto a shore at sunset, returning to the sea](../../src/assets/images/Blog/death-back-to-the-water.svg)
 
 The wave isn't Chidi's. It belongs to Thich Nhat Hanh, a Vietnamese Buddhist monk — a real one this time — who wrote in *No Death, No Fear* that a wave stops fearing its end once it realises it was water all along.
 

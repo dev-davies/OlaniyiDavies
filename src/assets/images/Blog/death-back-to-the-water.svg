@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="520" viewBox="0 0 780 520" role="img" aria-labelledby="t"><title id="t">Waves rolling onto a shore at sunset, returning to the sea</title>
+<defs><clipPath id="c"><rect width="780" height="520" rx="16"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="780" height="520" fill="#F7D6B5"/>
+<circle cx="390" cy="262" r="72" fill="#F4A261"/>
+<g fill="#FFFFFF" opacity="0.85"><ellipse cx="140" cy="90" rx="58" ry="16"/><ellipse cx="170" cy="78" rx="34" ry="18"/><ellipse cx="620" cy="70" rx="44" ry="13"/></g>
+<g fill="none" stroke="#5C4A3D" stroke-width="3" stroke-linecap="round"><path d="M520 140 q10 -10 20 0 q10 -10 20 0"/><path d="M580 112 q8 -8 16 0 q8 -8 16 0"/></g>
+<rect y="262" width="780" height="258" fill="#2A6F97"/>
+<g stroke="#FFD58A" stroke-width="5" stroke-linecap="round"><path d="M340 276 H440"/><path d="M356 290 H424"/><path d="M372 304 H408"/></g>
+<path d="M0 340 q30 -26 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V520 H0 Z" fill="#3A86B4"/>
+<path d="M-30 390 q30 -26 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V520 H-30 Z" fill="#4FA3C7"/>
+<path d="M0 436 q30 -24 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V520 H0 Z" fill="#7CC4DE"/>
+<path d="M0 470 Q390 440 780 470 V520 H0 Z" fill="#EBCB9E"/>
+<path d="M0 466 Q390 436 780 466" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+<g fill="#FFFFFF" opacity="0.9"><circle cx="150" cy="458" r="4"/><circle cx="330" cy="449" r="3"/><circle cx="520" cy="450" r="4"/><circle cx="660" cy="458" r="3"/></g>
+</g>
+</svg>
