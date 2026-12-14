@@ -70,14 +70,26 @@ import { RouterLink } from 'vue-router';
             </p>
 
             <div class="d-flex flex-wrap gap-2">
-              <span 
-                v-for="tag in project.tags" 
-                :key="tag" 
+              <span
+                v-for="tag in project.tags"
+                :key="tag"
                 class="tech-badge"
               >
                 {{ tag }}
               </span>
             </div>
+
+            <!-- Touch screens can't hover, so they get a visible link instead of the overlay -->
+            <a
+              v-if="project.link"
+              :href="project.link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline-secondary btn-sm rounded-pill px-3 mt-3 touch-visit-link"
+              :aria-label="`Visit ${project.title} (opens in new tab)`"
+            >
+              Visit Site <ExternalLink class="ms-1" :size="14" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>
@@ -126,6 +138,23 @@ import { RouterLink } from 'vue-router';
 
 .project-card:hover .scale-up {
   transform: scale(1);
+}
+
+/* Touch devices: no hover, so drop the invisible-but-tappable overlay
+   and show the in-card link instead */
+.touch-visit-link {
+  display: none;
+}
+
+@media (hover: none) {
+  .overlay {
+    display: none !important;
+  }
+
+  .touch-visit-link {
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 /* Grayscale Effect */

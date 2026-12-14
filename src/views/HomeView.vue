@@ -35,7 +35,7 @@ const highlightedProject = computed(() => {
 <template>
   <main id="main-content" class="container py-5" role="main">
     <!-- Hero Section -->
-    <div class="row min-h-screen align-items-center mb-5">
+    <div class="row hero-section align-items-center mb-5">
       <div class="col-12 text-center">
         
         <!-- Portrait -->
@@ -44,24 +44,29 @@ const highlightedProject = computed(() => {
         </div>
 
         <div class="mb-4 d-flex align-items-center justify-content-center" style="min-height: 80px;">
-           <h1 class="display-1 fw-bold mb-0 tracking-tighter morph-container" style="column-gap: 0.3em; row-gap: 0;">
-             <span 
-               v-for="(group, gIndex) in wordGroups"
-               :key="gIndex"
-               class="d-inline-block text-nowrap"
-             >
-               <span 
-                 v-for="(char, cIndex) in group.chars" 
-                 :key="cIndex"
-                 class="morph-char"
-                 :class="{ 'out': isFadingOut, 'in': !isFadingOut }"
-                 :style="{ '--delay': `${(group.startIndex + cIndex) * 0.03}s` }"
-               >{{ char }}</span>
+           <h1 class="display-1 fw-bold mb-0 tracking-tighter">
+             <!-- Read by screen readers and search engines as one stable heading -->
+             <span class="visually-hidden">{{ personal.name }}, Full Stack Developer</span>
+             <!-- The animated letters are decoration only -->
+             <span class="morph-container" style="column-gap: 0.3em; row-gap: 0;" aria-hidden="true">
+               <span
+                 v-for="(group, gIndex) in wordGroups"
+                 :key="gIndex"
+                 class="d-inline-block text-nowrap"
+               >
+                 <span
+                   v-for="(char, cIndex) in group.chars"
+                   :key="cIndex"
+                   class="morph-char"
+                   :class="{ 'out': isFadingOut, 'in': !isFadingOut }"
+                   :style="{ '--delay': `${(group.startIndex + cIndex) * 0.03}s` }"
+                 >{{ char }}</span>
+               </span>
              </span>
            </h1>
         </div>
         
-        <p class="lead mb-5 text-secondary mx-auto" style="max-width: 700px; line-height: 1.6;">
+        <p class="lead mb-4 text-secondary mx-auto" style="max-width: 700px; line-height: 1.6;">
           {{ personal.tagline }}
         </p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
@@ -267,6 +272,13 @@ const highlightedProject = computed(() => {
 </template>
 
 <style scoped>
+/* Full screen minus the bottom dock, so the centred hero (and its buttons)
+   sits above the dock instead of behind it */
+.hero-section {
+  min-height: calc(100vh - 7rem);
+  min-height: calc(100svh - 7rem);
+}
+
 .tracking-tighter {
   letter-spacing: -0.05em;
 }

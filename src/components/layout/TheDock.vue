@@ -14,8 +14,10 @@ const dockItems = [
 </script>
 
 <template>
-  <nav class="fixed-bottom mb-4 d-flex justify-content-center pointer-events-none" style="z-index: 1050;" aria-label="Main Navigation">
-    <div class="dock-container glass-effect p-2 rounded-4 d-flex gap-2 align-items-center shadow-lg pointer-events-auto">
+  <!-- pe-none / pe-auto (Bootstrap's pointer-events utilities): the full-width
+       strip lets clicks through to the page; only the dock itself catches them -->
+  <nav class="fixed-bottom mb-4 d-flex justify-content-center pe-none" style="z-index: 1050;" aria-label="Main Navigation">
+    <div class="dock-container glass-effect p-2 rounded-4 d-flex gap-2 align-items-center shadow-lg pe-auto">
       
       <template v-for="item in dockItems" :key="item.name">
         <!-- Internal Link -->

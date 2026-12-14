@@ -1,16 +1,29 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useBlog } from '@/composables/useBlog'
 import { ArrowLeft, Twitter, Linkedin } from 'lucide-vue-next'
 
 const route = useRoute()
+const router = useRouter()
 const slug = computed(() => route.params.slug as string)
 
 const { getPostBySlug, getAdjacentPosts } = useBlog()
 const post = computed(() => getPostBySlug(slug.value))
+
+// An old-style link (e.g. with spaces) still finds the post; swap the address
+// bar to the clean URL so it is the one people copy and share.
+onMounted(() => {
+  if (post.value && post.value.slug !== slug.value) {
+    router.replace({ path: `/blog/${post.value.slug}`, query: route.query, hash: route.hash })
+  }
+})
 const adjacentPosts = computed(() => getAdjacentPosts(slug.value))
-const currentUrl = computed(() => typeof window !== 'undefined' ? window.location.href : '')
+// Built from the route (not a one-off read of window.location) so it follows
+// the redirect above and share buttons always use the clean address.
+const currentUrl = computed(() =>
+  typeof window !== 'undefined' ? new URL(route.fullPath, window.location.origin).href : ''
+)
 </script>
 
 <template>

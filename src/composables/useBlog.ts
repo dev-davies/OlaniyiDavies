@@ -17,6 +17,7 @@ export interface BlogPost {
 }
 
 import fm from 'front-matter'
+import { slugify } from '@/utils/slug'
 
 // Dynamically import all markdown files from the blog directory for components
 const components = import.meta.glob<{ default: Component }>(
@@ -34,8 +35,8 @@ const rawFiles = import.meta.glob(
 const rawPosts = Object.keys(components).map((path) => {
   // Extract filename from path (e.g., "../../content/blog/my-first-post.md" -> "my-first-post.md")
   const filename = path.split('/').pop() || ''
-  // Create slug by removing the .md extension
-  const slug = filename.replace(/\.md$/, '')
+  // Create a URL-safe slug from the file name ("My Post.md" -> "my-post")
+  const slug = slugify(filename.replace(/\.md$/, ''))
 
   const rawContent = rawFiles[path] as string
   const parsed = fm<BlogPostFrontmatter>(rawContent)
@@ -62,14 +63,18 @@ export function useBlog() {
    * Helper function to find a specific post's component and metadata by its slug
    */
   const getPostBySlug = (slug: string) => {
-    return posts.value.find(post => post.slug === slug)
+    // Slugify the incoming value too, so links shared before the switch to
+    // clean slugs ("/blog/The%20Burden%20of%20the%20Pedestal") still resolve.
+    const wanted = slugify(slug)
+    return posts.value.find(post => post.slug === wanted)
   }
 
   /**
    * Get the previous (older) and next (newer) post for a given slug
    */
   const getAdjacentPosts = (slug: string) => {
-    const index = posts.value.findIndex(post => post.slug === slug)
+    const wanted = slugify(slug)
+    const index = posts.value.findIndex(post => post.slug === wanted)
     if (index === -1) return { prev: null, next: null }
     
     // Since posts are sorted newest first (descending):
