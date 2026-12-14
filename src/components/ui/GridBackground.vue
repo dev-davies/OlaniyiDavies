@@ -32,7 +32,8 @@ const isMobile = ref(width.value < 768)
 watch(width, () => {
   isMobile.value = width.value < 768
 })
-const isDark = useDark({ selector: 'body', attribute: 'data-bs-theme' })
+// Same options as ThemeToggle.vue so both write the same values to <body>
+const isDark = useDark({ selector: 'body', attribute: 'data-bs-theme', valueDark: 'dark', valueLight: 'light' })
 
 const particles: Particle[] = []
 let animationFrameId: number
