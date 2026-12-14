@@ -2,9 +2,11 @@
 title: "The Burden of the Pedestal: Why Must We Choose Between Greatness and Peace?"
 description: "An exploration of human ambition, the Dark and Light Triads, and the cost of greatness through the lens of pop culture and psychology."
 date: "2026-07-08"
+seoTitle: "The Burden of the Pedestal: Greatness or Peace?"
 readTime: "5 min read"
 tags: ["Psychology", "Greatness", "Pop Culture", "Anime"]
 image: "/images/Blog/heading.jpg"
+thumbnail: "/images/Blog/heading-card.webp"
 ---
 
 ![The Burden of the Pedestal](../../src/assets/images/Blog/heading.webp)

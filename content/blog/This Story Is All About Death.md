@@ -5,6 +5,7 @@ date: "2026-12-14"
 readTime: "5 min read"
 tags: ["Philosophy", "Death", "Grief", "Pop Culture", "TV"]
 image: "/images/Blog/the-wave.jpg"
+thumbnail: "/images/Blog/the-wave-card.webp"
 ---
 
 ![A scene from The Good Place: two people sitting together on a couch in warm sunset light](../../src/assets/images/Blog/the-wave.avif)

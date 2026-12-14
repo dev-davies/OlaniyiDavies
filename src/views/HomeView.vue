@@ -14,9 +14,20 @@ import { useResizeObserver } from '@vueuse/core';
 import { useTextMorph } from '@/composables/useTextMorph';
 import BlogPreviewSection from '@/components/BlogPreviewSection.vue';
 import AutomationCard from '@/components/AutomationCard.vue';
-import { usePageMeta } from '@/composables/usePageMeta';
+import { usePageMeta, personSchema, SITE_URL } from '@/composables/usePageMeta';
 
-usePageMeta({});
+usePageMeta({
+  jsonLd: [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: personal.name,
+      url: `${SITE_URL}/`,
+      author: { '@id': personSchema['@id'] },
+    },
+    { '@type': 'ProfilePage', url: `${SITE_URL}/`, mainEntity: personSchema },
+  ],
+});
 
 // Use text morphing composable
 const { wordGroups, isFadingOut } = useTextMorph(personal.titles);
@@ -108,7 +119,7 @@ const highlightedProject = computed(() => {
         
         <!-- Portrait -->
         <div class="d-inline-block mb-4 p-1 rounded-4 border border-2 border-secondary overflow-hidden position-relative avatar-container">
-          <img :src="portraitUrl" alt="Davies Folorunso" class="w-100 h-100 object-fit-cover" />
+          <img :src="portraitUrl" alt="Davies Folorunso" width="687" height="1024" fetchpriority="high" class="w-100 h-100 object-fit-cover" />
         </div>
 
         <div
@@ -118,7 +129,7 @@ const highlightedProject = computed(() => {
         >
            <h1 class="display-1 fw-bold mb-0 tracking-tighter">
              <!-- Read by screen readers and search engines as one stable heading -->
-             <span class="visually-hidden">{{ personal.name }}, Full Stack Developer</span>
+             <span class="visually-hidden">{{ personal.name }}, Full Stack Developer &amp; Bitrix24 Automation Specialist</span>
              <!-- The animated letters are decoration only -->
              <span class="morph-container" style="column-gap: 0.3em; row-gap: 0;" aria-hidden="true">
                <span
@@ -205,6 +216,9 @@ const highlightedProject = computed(() => {
                     <img 
                       :src="icon.src" 
                       :alt="icon.name" 
+                      width="64"
+                      height="64"
+                      loading="lazy"
                       class="tech-icon mb-2" 
                     />
                     <span class="tech-name">{{ icon.name }}</span>
@@ -252,7 +266,7 @@ const highlightedProject = computed(() => {
                </div>
                <div class="col-md-6 order-1 order-md-2">
                   <div class="rounded-4 overflow-hidden shadow-sm position-relative">
-                     <img :src="highlightedProject.image" :alt="`${highlightedProject.title} Project Showcase`" class="img-fluid w-100 object-fit-cover" loading="lazy" />
+                     <img :src="highlightedProject.image" :alt="`${highlightedProject.title} Project Showcase`" :width="highlightedProject.imageWidth" :height="highlightedProject.imageHeight" class="img-fluid w-100 object-fit-cover" loading="lazy" />
                   </div>
                </div>
             </div>

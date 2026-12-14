@@ -3,7 +3,7 @@ import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useBlog } from '@/composables/useBlog'
 import { formatPostDate } from '@/utils/date'
-import { usePageMeta, SITE_URL } from '@/composables/usePageMeta'
+import { usePageMeta, personSchema, absoluteUrl, SITE_URL } from '@/composables/usePageMeta'
 import { personal } from '@/constants/personal'
 import { ArrowLeft, Linkedin } from 'lucide-vue-next'
 
@@ -35,16 +35,45 @@ const shareOnLinkedIn = computed(() =>
   `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl.value)}`
 )
 
-usePageMeta(() =>
-  post.value
-    ? {
-        title: post.value.frontmatter.title,
-        description: post.value.frontmatter.description,
-        image: post.value.frontmatter.image,
-        type: 'article',
-      }
-    : { title: 'Post not found', noindex: true }
-)
+usePageMeta(() => {
+  if (!post.value) return { title: 'Post not found', noindex: true }
+  const fm = post.value.frontmatter
+  const modified = fm.updated || fm.date
+  return {
+    title: fm.title,
+    seoTitle: fm.seoTitle,
+    description: fm.description,
+    image: fm.image,
+    type: 'article',
+    publishedTime: fm.date,
+    modifiedTime: modified,
+    tags: fm.tags,
+    jsonLd: [
+      {
+        '@type': 'BlogPosting',
+        headline: fm.title,
+        description: fm.description,
+        url: postUrl.value,
+        mainEntityOfPage: postUrl.value,
+        ...(fm.image ? { image: absoluteUrl(fm.image) } : {}),
+        datePublished: fm.date,
+        dateModified: modified,
+        ...(fm.tags?.length ? { keywords: fm.tags.join(', ') } : {}),
+        inLanguage: 'en',
+        author: personSchema,
+        publisher: { '@id': personSchema['@id'] },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+          { '@type': 'ListItem', position: 3, name: fm.title, item: postUrl.value },
+        ],
+      },
+    ],
+  }
+})
 </script>
 
 <template>
@@ -165,6 +194,8 @@ usePageMeta(() =>
 }
 .prose :deep(img) {
   max-width: 100%;
+  /* The width/height attributes only set the shape, so the space is kept while it loads */
+  height: auto;
   max-height: 400px;
   object-fit: cover;
   border-radius: 16px;

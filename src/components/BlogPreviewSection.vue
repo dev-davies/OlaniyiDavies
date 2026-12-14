@@ -23,7 +23,7 @@ const recentPosts = computed(() => posts.value.slice(0, 3))
         <div v-for="post in recentPosts" :key="post.slug" class="col-md-4">
           <RouterLink :to="`/blog/${post.slug}`" class="text-decoration-none">
             <div class="card h-100 border-0 shadow-sm blog-card transition-hover overflow-hidden">
-              <img v-if="post.frontmatter.image" :src="post.frontmatter.image" class="card-img-top" :alt="post.frontmatter.title" style="height: 180px; object-fit: cover;" />
+              <img v-if="post.frontmatter.thumbnail || post.frontmatter.image" :src="post.frontmatter.thumbnail || post.frontmatter.image" class="card-img-top" :alt="post.frontmatter.title" width="800" height="400" loading="lazy" decoding="async" style="height: 180px; object-fit: cover;" />
               <div class="card-body p-4 d-flex flex-column">
                 <time class="text-body-secondary small mb-2" :datetime="post.frontmatter.date">{{ formatPostDate(post.frontmatter.date) }}</time>
                 <h3 class="h5 card-title fw-bold text-body-emphasis">{{ post.frontmatter.title }}</h3>

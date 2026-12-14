@@ -2,14 +2,26 @@
 import { useBlog } from '@/composables/useBlog'
 import { formatPostDate } from '@/utils/date'
 import { ArrowRight } from 'lucide-vue-next'
-import { usePageMeta } from '@/composables/usePageMeta'
+import { usePageMeta, personSchema, SITE_URL } from '@/composables/usePageMeta'
 
 const { posts } = useBlog()
 
-usePageMeta({
+usePageMeta(() => ({
   title: 'Blog',
-  description: 'Thoughts, tutorials, and insights on development by Davies Folorunso.',
-})
+  description: 'Essays by Davies Folorunso on stories, philosophy and pop culture, and notes from building for the web.',
+  jsonLd: {
+    '@type': 'Blog',
+    name: 'Davies Folorunso | Blog',
+    url: `${SITE_URL}/blog`,
+    author: personSchema,
+    blogPost: posts.value.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.frontmatter.title,
+      url: `${SITE_URL}/blog/${post.slug}`,
+      datePublished: post.frontmatter.date,
+    })),
+  },
+}))
 </script>
 
 <template>
@@ -17,14 +29,14 @@ usePageMeta({
     <div class="container">
       <div class="mb-5 text-center">
         <h1 class="display-4 fw-bold">Blog</h1>
-        <p class="lead text-secondary">Thoughts, tutorials, and insights on development.</p>
+        <p class="lead text-secondary">Essays on stories, philosophy and pop culture, and notes from building for the web.</p>
       </div>
 
       <div class="row g-4">
         <div v-for="post in posts" :key="post.slug" class="col-md-6 col-lg-4">
           <RouterLink :to="`/blog/${post.slug}`" class="text-decoration-none">
             <div class="card h-100 border-0 shadow-sm blog-card transition-hover overflow-hidden">
-              <img v-if="post.frontmatter.image" :src="post.frontmatter.image" class="card-img-top" :alt="post.frontmatter.title" style="height: 200px; object-fit: cover;" />
+              <img v-if="post.frontmatter.thumbnail || post.frontmatter.image" :src="post.frontmatter.thumbnail || post.frontmatter.image" class="card-img-top" :alt="post.frontmatter.title" width="800" height="400" loading="lazy" decoding="async" style="height: 200px; object-fit: cover;" />
               <div class="card-body p-4 d-flex flex-column">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                   <time class="text-body-secondary small" :datetime="post.frontmatter.date">{{ formatPostDate(post.frontmatter.date) }}</time>
