@@ -53,20 +53,24 @@ let lastFrameTime = 0
 const TARGET_FPS = 30
 const FRAME_INTERVAL = 1000 / TARGET_FPS
 
-// Pre-rendered glow sprite (replaces expensive per-particle shadowBlur)
-const glowCanvas = document.createElement('canvas')
+// Pre-rendered glow sprite (replaces expensive per-particle shadowBlur).
+// Built in onMounted: `document` does not exist while the page is pre-rendered.
+let glowCanvas: HTMLCanvasElement | null = null
 const GLOW_SIZE = 24
-glowCanvas.width = GLOW_SIZE
-glowCanvas.height = GLOW_SIZE
-;(() => {
-  const gCtx = glowCanvas.getContext('2d')
-  if (!gCtx) return
-  const g = gCtx.createRadialGradient(GLOW_SIZE / 2, GLOW_SIZE / 2, 0, GLOW_SIZE / 2, GLOW_SIZE / 2, GLOW_SIZE / 2)
-  g.addColorStop(0, 'rgba(255, 255, 255, 0.35)')
-  g.addColorStop(1, 'rgba(255, 255, 255, 0)')
-  gCtx.fillStyle = g
-  gCtx.fillRect(0, 0, GLOW_SIZE, GLOW_SIZE)
-})()
+const createGlowSprite = () => {
+  const sprite = document.createElement('canvas')
+  sprite.width = GLOW_SIZE
+  sprite.height = GLOW_SIZE
+  const gCtx = sprite.getContext('2d')
+  if (gCtx) {
+    const g = gCtx.createRadialGradient(GLOW_SIZE / 2, GLOW_SIZE / 2, 0, GLOW_SIZE / 2, GLOW_SIZE / 2, GLOW_SIZE / 2)
+    g.addColorStop(0, 'rgba(255, 255, 255, 0.35)')
+    g.addColorStop(1, 'rgba(255, 255, 255, 0)')
+    gCtx.fillStyle = g
+    gCtx.fillRect(0, 0, GLOW_SIZE, GLOW_SIZE)
+  }
+  return sprite
+}
 
 // Generate different shape patterns
 const generateTextShape = (text: string, centerX: number, centerY: number, fontSize: number = 120): { x: number; y: number }[] => {
@@ -400,7 +404,7 @@ const animate = (timestamp: number = 0) => {
     // 7. Draw
     if (dark) {
       // Glow effect via pre-rendered sprite (replaces expensive shadowBlur)
-      if (!mobile && p.size > 0.8) {
+      if (glowCanvas && !mobile && p.size > 0.8) {
         const glowScale = p.size * 4
         ctx.globalAlpha = p.opacity * 0.4
         ctx.drawImage(glowCanvas, p.x - glowScale / 2, p.y - glowScale / 2, glowScale, glowScale)
@@ -419,6 +423,7 @@ const animate = (timestamp: number = 0) => {
 
 // Start
 onMounted(() => {
+  glowCanvas = createGlowSprite()
   if (canvas.value) {
     canvas.value.width = width.value
     canvas.value.height = height.value
