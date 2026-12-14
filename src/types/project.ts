@@ -3,6 +3,9 @@ export interface Project {
   title: string;
   description: string;
   image: string;
+  /** Screenshot size in pixels, so the page keeps room for it while it loads */
+  imageWidth: number;
+  imageHeight: number;
   tags: string[];
   link?: string;
   github?: string;

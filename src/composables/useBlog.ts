@@ -7,7 +7,14 @@ export interface BlogPostFrontmatter {
   date: string
   readTime: string
   tags?: string[]
+  /** Link-preview image (JPG/PNG, served from public/) */
   image?: string
+  /** Smaller, compressed image for the blog cards; falls back to `image` */
+  thumbnail?: string
+  /** Shorter title for search results, when `title` is long */
+  seoTitle?: string
+  /** Date of the last real edit (YYYY-MM-DD); defaults to `date` */
+  updated?: string
 }
 
 export interface BlogPost {
