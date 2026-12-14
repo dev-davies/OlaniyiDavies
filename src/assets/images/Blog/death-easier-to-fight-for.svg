@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="520" viewBox="0 0 780 520" role="img" aria-labelledby="t"><title id="t">A balance scale: three people holding hands outweigh a stack of books</title>
+<rect width="780" height="520" rx="16" fill="#EAF2F4"/>
+<rect y="458" width="780" height="62" fill="#D3E3E8"/>
+<rect x="330" y="440" width="120" height="20" rx="6" fill="#5C6B7A"/>
+<rect x="383" y="140" width="14" height="302" rx="5" fill="#7A8794"/>
+<path d="M210 115 L570 165" stroke="#5C6B7A" stroke-width="10" stroke-linecap="round"/>
+<circle cx="390" cy="140" r="13" fill="#E9C46A"/>
+<g stroke="#7A8794" stroke-width="3"><path d="M210 115 L115 295"/><path d="M210 115 L305 295"/><path d="M570 165 L475 345"/><path d="M570 165 L665 345"/></g>
+<ellipse cx="210" cy="297" rx="95" ry="14" fill="#A0AEC0"/>
+<ellipse cx="570" cy="347" rx="95" ry="14" fill="#A0AEC0"/>
+<rect x="160" y="263" width="100" height="22" rx="3" fill="#264653"/><rect x="166" y="268" width="88" height="3" fill="#E9C46A"/>
+<rect x="170" y="242" width="84" height="21" rx="3" fill="#7C6FE0"/><rect x="176" y="247" width="72" height="3" fill="#EAF2F4"/>
+<rect x="164" y="223" width="92" height="19" rx="3" fill="#2A9D8F"/><rect x="170" y="228" width="80" height="3" fill="#EAF2F4"/>
+<rect x="160" y="285" width="100" height="0.1" fill="none"/>
+<g><rect x="529" y="314" width="22" height="32" rx="9" fill="#E76F51"/><circle cx="540" cy="300" r="12" fill="#8D5A3B"/>
+<rect x="559" y="314" width="22" height="32" rx="9" fill="#2A9D8F"/><circle cx="570" cy="300" r="12" fill="#F1C9A5"/>
+<rect x="589" y="314" width="22" height="32" rx="9" fill="#E9C46A"/><circle cx="600" cy="300" r="12" fill="#C68B59"/>
+<path d="M549 326 L561 326 M579 326 L591 326" stroke="#5C6B7A" stroke-width="5" stroke-linecap="round"/></g>
+<g fill="#E76F51"><path d="M570 272 C570 266 562 264 560 270 C558 264 550 266 550 272 C550 278 560 284 560 286 C560 284 570 278 570 272 Z" transform="translate(10 -14)"/><path d="M570 272 C570 266 562 264 560 270 C558 264 550 266 550 272 C550 278 560 284 560 286 C560 284 570 278 570 272 Z" transform="translate(-22 -32) scale(1)" opacity="0.7"/><path d="M570 272 C570 266 562 264 560 270 C558 264 550 266 550 272 C550 278 560 284 560 286 C560 284 570 278 570 272 Z" transform="translate(40 -36)" opacity="0.5"/></g>
+</svg>
