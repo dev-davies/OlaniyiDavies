@@ -16,3 +16,13 @@ export function formatPostDate(value: string | undefined): string {
   const time = Date.parse(value);
   return Number.isNaN(time) ? value : formatter.format(time);
 }
+
+/**
+ * "2026-07-08" → "2026-07-08T12:00:00+01:00", for search engines and link
+ * previews, which want a full date-time with a time zone. Midday in Nigeria
+ * (UTC+1) is the same calendar day in every time zone, so the date can't
+ * shift. A value that already has a time is returned unchanged.
+ */
+export function toIsoDateTime(value: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T12:00:00+01:00` : value;
+}

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useBlog } from '@/composables/useBlog'
-import { formatPostDate } from '@/utils/date'
+import { formatPostDate, toIsoDateTime } from '@/utils/date'
 import { ArrowRight } from 'lucide-vue-next'
 import { usePageMeta, personSchema, SITE_URL } from '@/composables/usePageMeta'
 
@@ -18,7 +18,7 @@ usePageMeta(() => ({
       '@type': 'BlogPosting',
       headline: post.frontmatter.title,
       url: `${SITE_URL}/blog/${post.slug}`,
-      datePublished: post.frontmatter.date,
+      datePublished: toIsoDateTime(post.frontmatter.date),
     })),
   },
 }))

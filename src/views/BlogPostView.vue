@@ -2,7 +2,7 @@
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useBlog } from '@/composables/useBlog'
-import { formatPostDate } from '@/utils/date'
+import { formatPostDate, toIsoDateTime } from '@/utils/date'
 import { usePageMeta, personSchema, absoluteUrl, SITE_URL } from '@/composables/usePageMeta'
 import { personal } from '@/constants/personal'
 import { ArrowLeft, Linkedin } from 'lucide-vue-next'
@@ -38,14 +38,15 @@ const shareOnLinkedIn = computed(() =>
 usePageMeta(() => {
   if (!post.value) return { title: 'Post not found', noindex: true }
   const fm = post.value.frontmatter
-  const modified = fm.updated || fm.date
+  const published = toIsoDateTime(fm.date)
+  const modified = toIsoDateTime(fm.updated || fm.date)
   return {
     title: fm.title,
     seoTitle: fm.seoTitle,
     description: fm.description,
     image: fm.image,
     type: 'article',
-    publishedTime: fm.date,
+    publishedTime: published,
     modifiedTime: modified,
     tags: fm.tags,
     jsonLd: [
@@ -56,7 +57,7 @@ usePageMeta(() => {
         url: postUrl.value,
         mainEntityOfPage: postUrl.value,
         ...(fm.image ? { image: absoluteUrl(fm.image) } : {}),
-        datePublished: fm.date,
+        datePublished: published,
         dateModified: modified,
         ...(fm.tags?.length ? { keywords: fm.tags.join(', ') } : {}),
         inLanguage: 'en',
