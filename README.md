@@ -34,10 +34,10 @@ src/
   components/          Dock, theme toggle, star-field background, blog preview
   composables/         useBlog (posts), usePageMeta (titles/previews), useTextMorph (hero text)
   constants/           The site's content: personal.ts, projects.ts, skills.ts
-  views/               Home, Projects, Blog list and Blog post pages
+  views/               Home, Projects, Blog list, Blog post and 404 pages
   utils/slug.ts        Turns blog file names into URLs
 vite.config.ts         Build setup, blog pre-rendering and sitemap generation
-vercel.json            Clean URLs and the catch-all rewrite
+vercel.json            Clean URLs and the redirect for the old blog-post address
 ```
 
 ## Editing content
