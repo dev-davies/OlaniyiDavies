@@ -13,7 +13,7 @@ usePageMeta({
 <template>
   <main id="main-content" class="container py-5 min-vh-100 position-relative" role="main">
     <!-- Back Button -->
-    <div class="mb-4" v-motion-fade-visible-once>
+    <div class="mb-4 motion-reveal" v-motion-fade-visible-once>
       <RouterLink to="/" class="btn btn-link text-secondary text-decoration-none d-inline-flex align-items-center gap-2 p-0 back-link">
         <ArrowLeft :size="20" aria-hidden="true" />
         <span class="fw-medium">Back to Home</span>
@@ -22,7 +22,7 @@ usePageMeta({
 
     <!-- Header -->
     <div class="row mb-5">
-      <div class="col-12 text-center" v-motion-fade-visible-once>
+      <div class="col-12 text-center motion-reveal" v-motion-fade-visible-once>
         <span class="d-inline-block px-3 py-1 rounded-pill bg-body-tertiary border text-secondary small mb-3">
           My Portfolio
         </span>
@@ -38,7 +38,7 @@ usePageMeta({
       <div 
         v-for="(project, index) in projects" 
         :key="project.id" 
-        class="col-md-6 col-xl-4"
+        class="col-md-6 col-xl-4 motion-reveal"
         v-motion
         :initial="{ opacity: 0, y: 50 }"
         :enter="{ opacity: 1, y: 0, transition: { delay: index * 100 } }"

@@ -100,7 +100,7 @@ const highlightedProject = computed(() => {
       <div class="col-lg-8 text-center">
         <h2 class="h3 fw-bold mb-4">About Me</h2>
         <div 
-          class="card about-card border-0 shadow-sm p-4 p-md-5"
+          class="card about-card border-0 shadow-sm p-4 p-md-5 motion-reveal"
           v-motion
           :initial="{ opacity: 0, y: 30 }"
           :visible="{ opacity: 1, y: 0, transition: { duration: 600 } }"
@@ -129,7 +129,7 @@ const highlightedProject = computed(() => {
         <div class="row g-4">
           <div class="col-12 col-md-6 col-lg-4" v-for="skill in skills" :key="skill.name">
             <div 
-              class="card h-100 border-0 shadow-sm skill-card"
+              class="card h-100 border-0 shadow-sm skill-card motion-reveal"
               v-motion
               :initial="{ opacity: 0, y: 20 }"
               :visible="{ opacity: 1, y: 0, transition: { duration: 500 } }"
@@ -163,7 +163,7 @@ const highlightedProject = computed(() => {
           <h2 class="h3 fw-bold mb-4 text-center">What I have been up to</h2>
           <div 
             v-if="highlightedProject"
-            class="card about-card border-0 shadow-sm p-4 p-md-5 overflow-hidden mb-4" 
+            class="card about-card border-0 shadow-sm p-4 p-md-5 overflow-hidden mb-4 motion-reveal"
             v-motion-slide-visible-once-bottom
           >
             <div class="row align-items-center g-5">
@@ -198,7 +198,7 @@ const highlightedProject = computed(() => {
             </div>
           </div>
           
-          <div class="text-center" v-motion-fade-visible-once>
+          <div class="text-center motion-reveal" v-motion-fade-visible-once>
              <RouterLink to="/projects" class="btn btn-outline-secondary rounded-pill px-5 btn-lg">
                 View More Projects
              </RouterLink>
@@ -223,7 +223,7 @@ const highlightedProject = computed(() => {
           <div 
             v-for="(exp, index) in personal.experience" 
             :key="index"
-            class="d-flex position-relative" 
+            class="d-flex position-relative motion-reveal"
             :class="{ 'mb-5': index < personal.experience.length - 1 }"
             v-motion-slide-visible-once-bottom
           >

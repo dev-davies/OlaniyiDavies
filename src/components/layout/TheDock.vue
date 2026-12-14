@@ -27,9 +27,6 @@ const dockItems = [
           :to="item.route"
           class="dock-item btn btn-link text-decoration-none d-flex align-items-center justify-content-center"
           :aria-label="item.name"
-          v-motion
-          :initial="{ scale: 1 }"
-          :hovered="{ scale: 1.2 }"
         >
           <component :is="item.icon" class="icon-size" aria-hidden="true" />
         </RouterLink>
@@ -42,9 +39,6 @@ const dockItems = [
           rel="noopener noreferrer"
           class="dock-item btn btn-link text-decoration-none d-flex align-items-center justify-content-center"
           :aria-label="`${item.name} (opens in new tab)`"
-          v-motion
-          :initial="{ scale: 1 }"
-          :hovered="{ scale: 1.2 }"
         >
           <component :is="item.icon" class="icon-size" aria-hidden="true" />
         </a>
@@ -76,21 +70,30 @@ const dockItems = [
   border-radius: 12px;
   color: var(--text-color);
   transition: background-color 0.2s;
+  /* No .btn padding: it squeezed the icons below their set size (14px
+     instead of 20px on phones) and left them no room to grow on hover */
+  padding: 0;
 }
 
 .dock-item:hover {
   background-color: rgba(128, 128, 128, 0.1);
 }
 
+/* Hover/focus grows the icon's real size instead of scaling it with a
+   transform: the SVG is redrawn at every size, so it stays sharp (a scale
+   transform enlarges a flat snapshot of the icon, which looks blurry). The
+   48px button doesn't change size, so the dock never shifts. */
 .icon-size {
   width: 24px;
   height: 24px;
-  /* Optimize rendering during scale transforms */
-  will-change: transform;
-  backface-visibility: hidden;
-  transform-style: preserve-3d;
-  /* Force sharp edges on SVG */
-  shape-rendering: geometricPrecision;
+  flex-shrink: 0;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.dock-item:hover .icon-size,
+.dock-item:focus-visible .icon-size {
+  width: 30px;
+  height: 30px;
 }
 
 @media (max-width: 768px) {
@@ -108,6 +111,12 @@ const dockItems = [
   .icon-size {
     width: 20px;
     height: 20px;
+  }
+
+  .dock-item:hover .icon-size,
+  .dock-item:focus-visible .icon-size {
+    width: 25px;
+    height: 25px;
   }
 }
 </style>
