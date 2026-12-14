@@ -33,7 +33,7 @@ src/
   assets/              Images, tech icons and the global stylesheet (scss/main.scss)
   components/          Dock, theme toggle, star-field background, blog preview
   composables/         useBlog (posts), usePageMeta (titles/previews), useTextMorph (hero text)
-  constants/           The site's content: personal.ts, projects.ts, skills.ts
+  constants/           The site's content: personal.ts, projects.ts, automations.ts, skills.ts
   views/               Home, Projects, Blog list, Blog post and 404 pages
   utils/slug.ts        Turns blog file names into URLs
 vite.config.ts         Build setup, blog pre-rendering and sitemap generation
@@ -46,6 +46,7 @@ Most text lives in `src/constants/`:
 
 - **About, experience, email and social links:** `personal.ts`
 - **Projects:** `projects.ts` — add an entry and a screenshot in `src/assets/images/projects/` (WebP, about 1280px wide keeps pages light)
+- **Scripts & automations:** `automations.ts` — work that is not a website (scripts, workflows, integrations); no screenshot needed, and `github` / `link` are optional
 - **Skills:** `skills.ts`, with icons in `src/assets/icons/`
 
 ### Writing a blog post

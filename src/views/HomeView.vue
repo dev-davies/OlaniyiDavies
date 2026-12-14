@@ -6,11 +6,13 @@ import portraitUrl from '@/assets/images/portrait.jpg';
 import { skills } from '@/constants/skills';
 import { personal } from '@/constants/personal';
 import { projects } from '@/constants/projects';
+import { automations } from '@/constants/automations';
 import { computed, onMounted, ref } from 'vue';
 
 // Import composables
 import { useTextMorph } from '@/composables/useTextMorph';
 import BlogPreviewSection from '@/components/BlogPreviewSection.vue';
+import AutomationCard from '@/components/AutomationCard.vue';
 import { usePageMeta } from '@/composables/usePageMeta';
 
 usePageMeta({});
@@ -198,6 +200,22 @@ const highlightedProject = computed(() => {
             </div>
           </div>
           
+          <!-- Scripts & Automations: work that isn't a website -->
+          <div v-if="automations.length" class="mt-5 mb-4">
+             <h3 class="h5 fw-bold mb-1 text-center">Scripts &amp; Automations</h3>
+             <p class="text-secondary small text-center mb-4">Behind-the-scenes tools that keep a business running</p>
+             <div class="row g-4">
+                <div
+                  v-for="item in automations"
+                  :key="item.id"
+                  class="col-md-6 motion-reveal"
+                  v-motion-slide-visible-once-bottom
+                >
+                   <AutomationCard :item="item" heading-tag="h3" />
+                </div>
+             </div>
+          </div>
+
           <div class="text-center motion-reveal" v-motion-fade-visible-once>
              <RouterLink to="/projects" class="btn btn-outline-secondary rounded-pill px-5 btn-lg">
                 View More Projects

@@ -22,10 +22,10 @@ export const personal = {
 
   experience: [
     {
-      title: 'Full Stack Developer',
+      title: 'Full Stack Developer & Bitrix24 Automation Specialist',
       company: 'Novel Integrated Services Limited',
       period: 'Nov 2025 - Present',
-      description: 'Leading the management of high-traffic e-commerce platforms and architecting custom internal solutions. Leveraging Python (Flask) and modern JavaScript to drive operational efficiency.'
+      description: "Leading the management of high-traffic e-commerce platforms and owning the company's Bitrix24 end to end: REST API integrations, workflow template design, CRM and smart-process configuration, and small scripts that automate routine work. Building internal tools with Python (Flask) and modern JavaScript to drive operational efficiency."
     },
     {
       title: 'Freelance Full Stack Developer',

@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { ExternalLink, ArrowLeft } from 'lucide-vue-next';
 import { projects } from '@/constants/projects';
+import { automations } from '@/constants/automations';
+import AutomationCard from '@/components/AutomationCard.vue';
 import { RouterLink } from 'vue-router';
 import { usePageMeta } from '@/composables/usePageMeta';
 
 usePageMeta({
   title: 'Projects',
-  description: 'Selected projects by Davies Folorunso: products, corporate websites, e-commerce platforms and creative experiments.',
+  description: 'Selected projects by Davies Folorunso: products, corporate websites, e-commerce platforms, creative experiments, and Bitrix24 scripts and automations.',
 });
 </script>
 
@@ -100,6 +102,26 @@ usePageMeta({
         </div>
       </div>
     </div>
+
+    <!-- Scripts & Automations: work that isn't a website -->
+    <section v-if="automations.length" class="mt-5 pt-4" aria-labelledby="automations-heading">
+      <div class="text-center mb-4 motion-reveal" v-motion-fade-visible-once>
+        <h2 id="automations-heading" class="h3 fw-bold mb-2">Scripts &amp; Automations</h2>
+        <p class="text-secondary mx-auto mb-0" style="max-width: 600px;">
+          Behind-the-scenes tools: API scripts, workflow design and integrations that keep a business running.
+        </p>
+      </div>
+      <div class="row g-4">
+        <div
+          v-for="item in automations"
+          :key="item.id"
+          class="col-md-6 motion-reveal"
+          v-motion-fade-visible-once
+        >
+          <AutomationCard :item="item" heading-tag="h3" />
+        </div>
+      </div>
+    </section>
   </main>
 </template>
 
