@@ -84,6 +84,34 @@ body {
   outline-offset: 4px;
 }
 
+/* Glassmorphism button: blurred, translucent fill over whatever sits behind it.
+   Light mode tints dark (so it reads against pale backgrounds); dark mode tints
+   light, each at low opacity so the blurred backdrop still shows through. */
+.btn-glass {
+  background: rgba(20, 20, 20, 0.07);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(20, 20, 20, 0.35);
+  box-shadow: 0 1px 8px rgba(20, 20, 20, 0.08);
+  color: var(--text-color);
+}
+
+.btn-glass:hover,
+.btn-glass:focus-visible {
+  background: rgba(20, 20, 20, 0.13);
+  color: var(--text-color);
+}
+
+[data-bs-theme="dark"] .btn-glass {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+[data-bs-theme="dark"] .btn-glass:hover,
+[data-bs-theme="dark"] .btn-glass:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   * {
