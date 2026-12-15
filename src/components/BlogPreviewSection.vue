@@ -12,9 +12,9 @@ const recentPosts = computed(() => posts.value.slice(0, 3))
 <template>
   <section class="blog-preview-section py-5">
     <div class="container">
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold mb-0">Thoughts, Ramblings &amp; Rumination</h2>
-        <RouterLink to="/blog" class="text-decoration-none fw-semibold d-flex align-items-center gap-1">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold mb-2">Thoughts, Ramblings &amp; Rumination</h2>
+        <RouterLink to="/blog" class="text-decoration-none fw-semibold d-inline-flex align-items-center gap-1">
           View all <ArrowRight :size="18" />
         </RouterLink>
       </div>
