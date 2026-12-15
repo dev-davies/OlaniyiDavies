@@ -12,7 +12,9 @@ import { useResizeObserver } from '@vueuse/core';
 
 // Import composables
 import { useTextMorph } from '@/composables/useTextMorph';
+import { useScrollZoomHero } from '@/composables/useScrollZoomHero';
 import BlogPreviewSection from '@/components/BlogPreviewSection.vue';
+import ParticleField from '@/components/ParticleField.vue';
 import AutomationCard from '@/components/AutomationCard.vue';
 import { usePageMeta, personSchema, SITE_URL } from '@/composables/usePageMeta';
 
@@ -31,6 +33,11 @@ usePageMeta({
 
 // Use text morphing composable
 const { wordGroups, isFadingOut } = useTextMorph(personal.titles);
+
+// Scroll-pinned zoom/fade on the hero, prototype of antigravity.google's hero transition
+const heroSection = ref<HTMLElement | null>(null);
+const heroZoomTarget = ref<HTMLElement | null>(null);
+useScrollZoomHero(heroSection, heroZoomTarget);
 
 // Reserve room for the tallest title at the current width, so a title that
 // wraps onto an extra line never pushes the text and buttons below it down
@@ -114,8 +121,9 @@ const highlightedProject = computed(() => {
 <template>
   <main id="main-content" class="container py-5" role="main">
     <!-- Hero Section -->
-    <div class="row hero-section align-items-center mb-5">
-      <div class="col-12 text-center">
+    <div class="row hero-section align-items-center mb-5" ref="heroSection">
+      <ParticleField />
+      <div class="col-12 text-center hero-zoom" ref="heroZoomTarget">
         
         <!-- Portrait -->
         <div class="d-inline-block mb-4 p-1 rounded-4 border border-2 border-secondary overflow-hidden position-relative avatar-container">
@@ -159,7 +167,7 @@ const highlightedProject = computed(() => {
           <a href="/documents/Davies_Folorunso_CV.pdf" download="Davies_Folorunso_CV.pdf" class="btn btn-outline-dark btn-lg rounded-pill px-4 cv-download-btn">
              <Download class="me-2" :size="20" aria-hidden="true" /> Download CV
           </a>
-          <a :href="`mailto:${personal.email}`" class="btn btn-outline-secondary btn-lg rounded-pill px-4">
+          <a :href="`mailto:${personal.email}`" class="btn btn-glass btn-lg rounded-pill px-4">
              Contact Me
           </a>
         </div>
@@ -380,10 +388,16 @@ const highlightedProject = computed(() => {
 .hero-section {
   min-height: calc(100vh - 10rem);
   min-height: calc(100svh - 10rem);
+  position: relative;
 }
 
 .tracking-tighter {
   letter-spacing: -0.05em;
+}
+
+.hero-zoom {
+  position: relative;
+  z-index: 1;
 }
 
 .skill-card {
