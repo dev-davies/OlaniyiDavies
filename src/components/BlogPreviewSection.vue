@@ -13,7 +13,7 @@ const recentPosts = computed(() => posts.value.slice(0, 3))
   <section class="blog-preview-section py-5">
     <div class="container">
       <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold mb-0">Latest Articles</h2>
+        <h2 class="fw-bold mb-0">Thoughts, Ramblings &amp; Rumination</h2>
         <RouterLink to="/blog" class="text-decoration-none fw-semibold d-flex align-items-center gap-1">
           View all <ArrowRight :size="18" />
         </RouterLink>
@@ -30,7 +30,7 @@ const recentPosts = computed(() => posts.value.slice(0, 3))
                 <p class="card-text text-body-secondary mb-4 flex-grow-1">
                   {{ post.frontmatter.description }}
                 </p>
-                <div class="mt-auto d-flex align-items-center text-primary fw-medium">
+                <div class="mt-auto d-flex align-items-center text-body-emphasis fw-medium">
                   Read Article
                   <ArrowRight class="ms-2" :size="16" />
                 </div>
