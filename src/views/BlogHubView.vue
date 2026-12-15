@@ -7,7 +7,7 @@ import { usePageMeta, personSchema, SITE_URL } from '@/composables/usePageMeta'
 const { posts } = useBlog()
 
 usePageMeta(() => ({
-  title: 'Blog',
+  title: 'Thoughts, Ramblings & Rumination',
   description: 'Essays by Davies Folorunso on stories, philosophy and pop culture, and notes from building for the web.',
   jsonLd: {
     '@type': 'Blog',
@@ -28,7 +28,7 @@ usePageMeta(() => ({
   <main id="main-content" class="blog-hub-view py-5">
     <div class="container">
       <div class="mb-5 text-center">
-        <h1 class="display-4 fw-bold">Blog</h1>
+        <h1 class="display-4 fw-bold">Thoughts, Ramblings &amp; Rumination</h1>
         <p class="lead text-secondary">Essays on stories, philosophy and pop culture, and notes from building for the web.</p>
       </div>
 
@@ -46,7 +46,7 @@ usePageMeta(() => ({
                 <p class="card-text text-body-secondary mb-4 flex-grow-1">
                   {{ post.frontmatter.description }}
                 </p>
-                <div class="mt-auto text-primary fw-medium d-flex align-items-center">
+                <div class="mt-auto text-body-emphasis fw-medium d-flex align-items-center">
                   Read More
                   <ArrowRight class="ms-2" :size="16" />
                 </div>

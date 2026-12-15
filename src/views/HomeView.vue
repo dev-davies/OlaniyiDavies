@@ -251,7 +251,7 @@ const highlightedProject = computed(() => {
             <div class="row align-items-center g-5">
                <div class="col-md-6 order-2 order-md-1">
                   <div class="d-flex align-items-center gap-2 mb-3">
-                     <component :is="highlightedProject.icon" :size="24" class="text-primary" aria-hidden="true" />
+                     <component :is="highlightedProject.icon" :size="24" class="text-body-emphasis" aria-hidden="true" />
                      <h3 class="h4 fw-bold mb-0">{{ highlightedProject.title }}</h3>
                   </div>
                   <p class="text-secondary mb-4">
